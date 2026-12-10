@@ -8,16 +8,13 @@
 <body><header class="site"><div class="wrap"><a class="logo" href="/">Brand<span>Register</span></a>
 <nav class="main"><a href="/trade-mark-registration/">Registration</a><a href="/trade-mark-search/">Free check</a><a href="/trade-mark-classes/">Classes</a><a href="/pricing/">Pricing</a><a href="/guides/">Guides</a><a class="cta" href="/start/">Start now</a></nav></div></header><div class="wrap"><p class="crumbs"><a href="/">Home</a> › Start</p></div><div class="wrap"><article><h1>Start your application</h1>
 <p>Tell us about your brand. We check everything and send the draft application to you before anything is filed. You pay securely by card on the next page.</p>
-<p>One class is included in the £299 price. You can add extra classes at checkout for £85 each. If our search suggests you need more, we email you before filing.</p>
-<form id="order" action="https://formsubmit.co/hello@brandregister.co.uk" method="POST" enctype="multipart/form-data">
-<input type="hidden" name="_subject" value="BrandRegister: new order"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false"><input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
-<input type="hidden" name="_next" id="next" value="https://brandregister.co.uk/thanks/">
-<input type="hidden" name="Reference" id="ref">
+<p>One class is included in the £299 price. If you already know you need more, choose how many extra classes below at £85 each. If our search suggests you need more, we email you before filing.</p>
+<form id="order" action="https://brandregister-api.byerim.workers.dev/api/order" method="POST" enctype="multipart/form-data"><input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
 <div class="row"><label>What would you like?</label><div class="radio">
 <label><input type="radio" name="Service" value="Trade mark filing" checked> Trade mark filing, £299 all in for one class</label>
 <label><input type="radio" name="Service" value="Clearance search report"> Clearance search report, £99</label>
 <label><input type="radio" name="Service" value="Trade mark watch"> Trade mark watch, £24 a month</label></div></div>
-<div class="row"><label for="mark">Word or name to protect</label><div class="hint">Leave blank if you only want to protect a logo.</div><input type="text" id="mark" name="Mark"></div>
+<div class="row" id="extrarow"><label for="extra">Extra classes</label><div class="hint">Most small businesses need one or two classes in total. Leave this at none if you are not sure.</div><select id="extra" name="Extra classes"><option value="0">None, one class in total</option><option value="1">1 extra, 2 classes in total, £384</option><option value="2">2 extra, 3 classes in total, £469</option><option value="3">3 extra, 4 classes in total, £554</option><option value="4">4 extra, 5 classes in total, £639</option><option value="5">5 extra, 6 classes in total, £724</option></select></div><div class="row"><label for="mark">Word or name to protect</label><div class="hint">Leave blank if you only want to protect a logo.</div><input type="text" id="mark" name="Mark"></div>
 <div class="row"><label for="logo">Logo (optional)</label><div class="hint">Upload a JPG or PNG if you want to protect a logo.</div><input type="file" id="logo" name="attachment" accept="image/*"></div>
 <div class="row"><label for="goods">What do you sell or plan to sell?</label><div class="hint">Be as specific as you can, for example “handmade soy candles and reed diffusers sold online”.</div><textarea id="goods" name="Goods and services" required></textarea></div>
 <div class="row"><label for="web">Website or social link (optional)</label><input type="text" id="web" name="Website"></div>
@@ -33,15 +30,11 @@
 <div class="row"><label><input type="checkbox" required name="Start now" value="Agreed"> I ask you to start work straight away and understand I lose my right to cancel once the service is complete.</label></div>
 <button class="btn" type="submit">Continue to payment</button></form>
 <p class="small">We review your answers before filing. If we spot a serious conflict, we will contact you before anything goes to the UKIPO.</p></article></div>
-<script src="/assets/config.js"></script>
 <script>
 (function(){var f=document.getElementById('order');var p=new URLSearchParams(location.search).get('service');
 if(p==='search')f.querySelector('input[value="Clearance search report"]').checked=true;if(p==='watch')f.querySelector('input[value="Trade mark watch"]').checked=true;
-f.addEventListener('submit',function(){var ref='BR'+Date.now().toString(36).toUpperCase();document.getElementById('ref').value=ref;
-var s=f.querySelector('input[name=Service]:checked').value;var key={'Trade mark filing':'filing','Clearance search report':'search','Trade mark watch':'watch'}[s];
-var link=(window.BR_PAY||{})[key];var email=document.getElementById('email').value;
-if(link){document.getElementById('next').value=link+'?prefilled_email='+encodeURIComponent(email)+'&client_reference_id='+ref;}
-else{document.getElementById('next').value='https://brandregister.co.uk/thanks/?ref='+ref;}});})();
+var row=document.getElementById('extrarow');function sync(){var filing=f.querySelector('input[name=Service]:checked').value==='Trade mark filing';row.style.display=filing?'':'none';if(!filing)document.getElementById('extra').value='0';}
+f.querySelectorAll('input[name=Service]').forEach(function(r){r.addEventListener('change',sync);});sync();})();
 </script><footer class="site"><div class="wrap"><div class="cols">
 <div><h4>Services</h4><ul><li><a href="/trade-mark-registration/">UK trade mark registration</a></li><li><a href="/trade-mark-search/">Free trade mark check</a></li><li><a href="/clearance-search-report/">Clearance search report</a></li><li><a href="/examination-report-response/">Examination report response</a></li><li><a href="/trade-mark-watch/">Trade mark watch</a></li></ul></div>
 <div><h4>Help</h4><ul><li><a href="/pricing/">Pricing</a></li><li><a href="/trade-mark-classes/">Trade mark classes</a></li><li><a href="/trade-mark-for/">By business type</a></li><li><a href="/trade-mark-cost-calculator/">Cost calculator</a></li><li><a href="/guides/">Guides</a></li><li><a href="/faq/">FAQs</a></li><li><a href="/contact/">Contact</a></li></ul></div>
