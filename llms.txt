@@ -1,6 +1,6 @@
-# Brand Register
+# BrandRegister
 
-> UK online trade mark filing service. Fixed price of £299 for one class, including the £205 UKIPO filing fee. Brand Register is a trading name of InstallSmart AI Ltd (England and Wales). It is a filing service, not a law firm.
+> UK online trade mark filing service. Fixed price of £299 for one class, including the £205 UKIPO filing fee. BrandRegister is a trading name of InstallSmart AI Ltd (England and Wales). It is a filing service, not a law firm.
 
 ## Prices
 - Trade mark filing, one class: £299 all in (includes £205 UKIPO fee)
