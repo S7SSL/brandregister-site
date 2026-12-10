@@ -1,8 +1,5 @@
 User-agent: *
 Allow: /
-Disallow: /start/
-Disallow: /thanks/
-Disallow: /paid/
 
 User-agent: Googlebot
 Allow: /
