@@ -13,12 +13,14 @@
 <tr><td>Apply yourself, standard online application</td><td id="c1">£205</td></tr>
 <tr><td>Apply yourself, Right Start (paid in two halves)</td><td id="c2">£125 now, £125 later</td></tr>
 <tr><td>BrandRegister, all in with the official fee included</td><td id="c3"><strong>£299</strong></td></tr>
+<tr><td>BrandRegister two-stage, official fees included</td><td id="c5"><strong>£199 now, £149 later</strong></td></tr>
 <tr><td>Renewal after ten years, official fee</td><td id="c4">£245</td></tr></table>
 <p class="small">Official fees are those in force from 1 April 2026.</p></div>
 <h2>How the figures are worked out</h2><table><tr><th>Item</th><th>First class</th><th>Each extra class</th></tr>
 <tr><td>UKIPO standard online application</td><td>£205</td><td>£60</td></tr>
 <tr><td>UKIPO Right Start, each of two payments</td><td>£125</td><td>£30</td></tr>
 <tr><td>BrandRegister filing, official fee included</td><td>£299</td><td>£85</td></tr>
+<tr><td>BrandRegister two-stage, each of two payments</td><td>£199 then £149</td><td>£45</td></tr>
 <tr><td>UKIPO renewal online</td><td>£245</td><td>£60</td></tr></table>
 <p>The BrandRegister price covers the register search, class selection, the written specification, a check by our filing team and the filing itself. More detail is on the <a href="/pricing/">pricing page</a> and in our guide to <a href="/guides/trade-mark-cost-uk/">what a UK trade mark costs</a>.</p>
 <h2>Questions</h2><details><summary>How much does it cost to register a UK trade mark in two classes?</summary><p>The official UKIPO fee is £265 online: £205 for the first class and £60 for the second. With BrandRegister it is £384 all in.</p></details><details><summary>Is Right Start cheaper than a standard application?</summary><p>No. Right Start costs £250 in total for one class against £205 for a standard application, but you pay £125 first and only pay the second £125 if you go ahead after the examination report.</p></details><details><summary>Are these prices subject to VAT?</summary><p>Official UKIPO fees are not subject to VAT. BrandRegister is not VAT registered, so the price shown is the price you pay.</p></details><h2>Official sources</h2><ul><li><a href="https://www.gov.uk/government/publications/trade-mark-forms-and-fees/trade-mark-forms-and-fees" rel="noopener">Trade mark forms and fees, GOV.UK</a></li><li><a href="https://www.gov.uk/how-to-register-a-trade-mark" rel="noopener">Register a trade mark, GOV.UK</a></li></ul>
@@ -26,7 +28,7 @@
 <script>
 (function(){var i=document.getElementById('cn');function f(v){return '£'+v.toLocaleString('en-GB');}
 function run(){var n=Math.max(1,Math.min(45,parseInt(i.value,10)||1));var x=n-1;
-document.getElementById('c1').textContent=f(205+60*x);
+document.getElementById('c1').textContent=f(205+60*x);document.getElementById('c5').innerHTML='<strong>'+f(199+45*x)+' now, '+f(149+45*x)+' later</strong>';
 var h=125+30*x;document.getElementById('c2').textContent=f(h)+' now, '+f(h)+' later';
 document.getElementById('c3').innerHTML='<strong>'+f(299+85*x)+'</strong>';
 document.getElementById('c4').textContent=f(245+60*x);}

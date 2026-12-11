@@ -46,7 +46,8 @@ summary{font-weight:700;cursor:pointer;color:var(--navy)}
 form .row{margin:0 0 16px}
 form label{display:block;font-weight:600;margin:0 0 6px}
 form .hint{font-size:14px;color:var(--muted);margin:-2px 0 6px}
-input[type=text],input[type=email],input[type=tel],input[type=url],select,textarea{width:100%;padding:11px 12px;border:1px solid #c9d2dc;border-radius:8px;font-size:16px;font-family:inherit}
+input[type=text],input[type=email],input[type=tel],input[type=url],input[type=number],select,textarea{width:100%;padding:11px 12px;border:1px solid #c9d2dc;border-radius:8px;font-size:16px;font-family:inherit}
+input[type=number]{max-width:160px;font-weight:700}
 textarea{min-height:110px}
 .radio label{font-weight:400;display:block;margin:4px 0}
 .classlist{columns:3;column-gap:24px;padding:0;list-style:none}
@@ -93,7 +94,7 @@ section.alt{background:var(--accent2);border-top:3px solid var(--navy);border-bo
 table{border:2px solid var(--navy)}th{background:var(--sun);color:var(--navy)}th,td{border-color:var(--navy)}
 details{border:2px solid var(--navy);border-radius:14px}
 article h1{font-size:42px}
-input[type=text],input[type=email],input[type=tel],input[type=url],select,textarea{border:2px solid var(--navy);border-radius:10px;background:#fff}
+input[type=text],input[type=email],input[type=tel],input[type=url],input[type=number],select,textarea{border:2px solid var(--navy);border-radius:10px;background:#fff}
 input:focus,textarea:focus,select:focus{outline:3px solid var(--sun)}
 .classlist li a{display:inline-block;padding:3px 0;font-weight:500}
 footer.site{background:var(--navy);border-top:6px solid var(--coral)}
