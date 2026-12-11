@@ -77,6 +77,19 @@ nav.main a.cta{box-shadow:3px 3px 0 var(--navy);padding:7px 14px}
 .hero h1 em{font-style:normal;background:linear-gradient(transparent 58%,var(--sun) 58%)}
 .hero p.lead{max-width:600px;color:var(--ink)}
 .marks{position:absolute;right:0;top:-10px;width:380px;height:auto}
+.marks svg{display:block;width:100%;height:auto}
+.mk{position:absolute;background:none;border:0;padding:0;margin:0;border-radius:50%;cursor:help;font:inherit;color:inherit}
+.mk-r{left:8.4%;top:6.5%;width:41%;height:45.9%}
+.mk-tm{left:50%;top:8.8%;width:34.2%;height:38.2%;border-radius:18%}
+.mk-45{left:53.9%;top:50%;width:36.8%;height:41.2%}
+.mk-uk{left:15.8%;top:58.8%;width:31.6%;height:35.3%}
+.mk:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+.tip{position:absolute;z-index:5;width:236px;padding:12px 14px;background:#fff;border:2.5px solid var(--navy);border-radius:12px;box-shadow:5px 5px 0 var(--navy);font-size:14px;line-height:1.45;text-align:left;color:var(--navy);opacity:0;visibility:hidden;transform:translateY(4px);transition:opacity .15s,transform .15s;pointer-events:none}
+.mk:hover .tip,.mk:focus .tip{opacity:1;visibility:visible;transform:none}
+.mk-r .tip{left:0;top:88%}
+.mk-tm .tip{right:0;top:92%}
+.mk-45 .tip{right:0;bottom:92%}
+.mk-uk .tip{left:0;bottom:92%}
 @media(max-width:1020px){.marks{display:none}.hero h1{font-size:36px}}
 h2{font-size:34px}
 .card{border:2px solid var(--navy);border-radius:18px;box-shadow:5px 5px 0 var(--navy)}
