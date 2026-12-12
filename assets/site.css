@@ -106,7 +106,7 @@ h2{font-size:34px}
 .grid.prices h3{margin:0 0 10px}
 .grid.prices .ticks{margin:16px 0}
 .grid.prices .small{margin:0 0 16px}
-.grid.prices .btn{justify-self:start;align-self:end}
+.grid.prices .btn{justify-self:stretch;align-self:end;text-align:center}
 .grid.prices .card.wide{grid-column:1/-1;grid-row:auto;display:flex;flex-wrap:wrap;align-items:center;gap:12px 40px}
 .card.wide .wide-head{min-width:220px}
 .card.wide .wide-head .price{margin:0}
