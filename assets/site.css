@@ -101,6 +101,12 @@ h2{font-size:34px}
 .card.feature{border:2px solid var(--navy);background:#fffdf3}
 .badge{background:var(--sun);color:var(--navy);border:2px solid var(--navy)}
 .ticks li:before{color:var(--teal)}
+.grid.prices .card{display:grid;grid-template-rows:subgrid;grid-row:span 6;row-gap:0}
+.grid.prices .badge{justify-self:start;align-self:start;margin-bottom:10px}
+.grid.prices h3{margin:0 0 10px}
+.grid.prices .ticks{margin:16px 0}
+.grid.prices .small{margin:0 0 16px}
+.grid.prices .btn{justify-self:start;align-self:end}
 section.alt{background:var(--accent2);border-top:3px solid var(--navy);border-bottom:3px solid var(--navy)}
 .answer{background:#e4f8f2;border:2px solid var(--navy);border-left:8px solid var(--teal);border-radius:14px}
 .note{border:2px solid var(--navy);border-left:8px solid var(--coral);border-radius:14px}
