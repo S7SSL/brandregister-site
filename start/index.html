@@ -25,7 +25,7 @@
 <div class="row"><label for="cno">Company number (if a company)</label><input type="text" id="cno" name="Company number"></div>
 <div class="row"><label for="addr">Owner’s address for the register</label><div class="hint">This appears on the public register. Use a business address or PO box if you prefer.</div><textarea id="addr" name="Owner address" required></textarea></div>
 <div class="row"><label for="name">Your name</label><input type="text" id="name" name="Contact name" required></div>
-<div class="row"><label for="email">Your email</label><input type="email" id="email" name="email" required></div>
+<div class="row"><label for="email">Your email</label><div class="hint">We save your answers on this device as you go, so you can finish later. If you stop before sending, we may email you once to help you finish.</div><input type="email" id="email" name="email" autocomplete="email" required></div>
 <div class="row"><label for="tel">Phone (optional)</label><input type="tel" id="tel" name="Phone"></div>
 <div class="row"><label><input type="checkbox" required name="Terms" value="Agreed"> I agree to the <a href="/terms/" target="_blank">terms</a> and understand BrandRegister is a filing service, not a law firm.</label></div>
 <div class="row"><label><input type="checkbox" required name="Start now" value="Agreed"> I ask you to start work straight away and understand I lose my right to cancel once the service is complete.</label></div>
@@ -36,7 +36,19 @@
 if(p==='search')f.querySelector('input[value="Clearance search report"]').checked=true;if(p==='watch')f.querySelector('input[value="Trade mark watch"]').checked=true;
 var st=f.querySelector('input[value="Two-stage filing"]');if(p==='staged'&&st)st.checked=true;
 var row=document.getElementById('extrarow');function sync(){var v=f.querySelector('input[name=Service]:checked').value;var filing=v==='Trade mark filing'||v==='Two-stage filing';row.style.display=filing?'':'none';if(!filing)document.getElementById('extra').value='0';}
-f.querySelectorAll('input[name=Service]').forEach(function(r){r.addEventListener('change',sync);});sync();})();
+f.querySelectorAll('input[name=Service]').forEach(function(r){r.addEventListener('change',sync);});sync();
+// Save and finish later (13 Dec 2026): answers stay in this browser; once a valid
+// email is typed, a short note (name, email, brand name, service) goes to the API so
+// one reminder can be sent if the form is never submitted. The logo is never saved.
+var KEY='br_start_v1',T=['Mark','Goods and services','Website','Owner name','Company number','Owner address','Contact name','email','Phone','Extra classes'];
+function el(n){return f.querySelector('[name="'+n+'"]')}
+try{var saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved){T.forEach(function(n){var e=el(n);if(e&&saved[n]&&!e.value)e.value=saved[n]});(p?['Owner type']:['Service','Owner type']).forEach(function(n){var r=saved[n]&&f.querySelector('input[name="'+n+'"][value="'+saved[n]+'"]');if(r)r.checked=true});sync()}}catch(e){}
+var id;try{id=localStorage.getItem(KEY+'_id')||('b'+Math.random().toString(36).slice(2,10)+Date.now().toString(36));localStorage.setItem(KEY+'_id',id)}catch(e){id=''}
+var timer;function store(){clearTimeout(timer);timer=setTimeout(function(){try{var o={};T.forEach(function(n){var e=el(n);if(e)o[n]=e.value});['Service','Owner type'].forEach(function(n){var r=f.querySelector('input[name="'+n+'"]:checked');if(r)o[n]=r.value});localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}},400)}
+var sentFor='';function note(){var em=(el('email').value||'').trim();if(!id||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em))return;var svc=(f.querySelector('input[name=Service]:checked')||{}).value||'';var body=JSON.stringify({id:id,email:em,contactName:el('Contact name').value,mark:el('Mark').value,service:svc});if(body===sentFor)return;sentFor=body;try{navigator.sendBeacon('https://api.brandregister.co.uk/api/draft',new Blob([body],{type:'text/plain'}))}catch(e){}}
+f.addEventListener('input',store);f.addEventListener('change',function(){store();note()});el('email').addEventListener('blur',note);
+f.addEventListener('submit',function(){try{localStorage.removeItem(KEY)}catch(e){}});
+})();
 </script><footer class="site"><div class="wrap"><div class="cols">
 <div><h4>Services</h4><ul><li><a href="/trade-mark-registration/">UK trade mark registration</a></li><li><a href="/trade-mark-search/">Free trade mark check</a></li><li><a href="/clearance-search-report/">Clearance search report</a></li><li><a href="/examination-report-response/">Examination report response</a></li><li><a href="/trade-mark-watch/">Trade mark watch</a></li></ul></div>
 <div><h4>Help</h4><ul><li><a href="/pricing/">Pricing</a></li><li><a href="/trade-mark-classes/">Trade mark classes</a></li><li><a href="/trade-mark-for/">By business type</a></li><li><a href="/trade-mark-cost-calculator/">Cost calculator</a></li><li><a href="/guides/">Guides</a></li><li><a href="/faq/">FAQs</a></li><li><a href="/contact/">Contact</a></li></ul></div>
