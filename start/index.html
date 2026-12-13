@@ -9,7 +9,9 @@
 <nav class="main"><a href="/trade-mark-registration/">Registration</a><a href="/trade-mark-search/">Free check</a><a href="/trade-mark-classes/">Classes</a><a href="/pricing/">Pricing</a><a href="/guides/">Guides</a><a class="cta" href="/start/">Start now</a></nav></div></header><div class="wrap"><p class="crumbs"><a href="/">Home</a> › Start</p></div><div class="wrap"><article><h1>Start your application</h1>
 <p>Tell us about your brand. We check everything and send the draft application to you before anything is filed. You pay securely by card on the next page.</p>
 <p>One class is included in the price. If you already know you need more, choose how many extra classes below. If our search suggests you need more, we email you before filing.</p>
-<form id="order" action="https://api.brandregister.co.uk/api/order" method="POST" enctype="multipart/form-data"><input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+<form id="order" action="https://api.brandregister.co.uk/api/order" method="POST" enctype="multipart/form-data"><input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true"><input type="hidden" name="draft_id" id="draft_id">
+<div class="row"><label for="email">Your email</label><div class="hint">So we can save your progress and send your application details. Your answers are kept on this device as you go. If you stop before sending, we may email you once to help you finish.</div><input type="email" id="email" name="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required></div>
+<div class="row"><label for="name">Your name</label><input type="text" id="name" name="Contact name" autocomplete="name" required></div>
 <div class="row"><label>What would you like?</label><div class="radio">
 <label><input type="radio" name="Service" value="Trade mark filing" checked> Trade mark filing, £299 all in for one class</label>
 <label><input type="radio" name="Service" value="Two-stage filing"> Two-stage filing, £199 now and £149 only if you go ahead after the examiner’s report</label>
@@ -24,8 +26,6 @@
 <div class="row"><label for="owner">Owner’s full name or company name</label><input type="text" id="owner" name="Owner name" required></div>
 <div class="row"><label for="cno">Company number (if a company)</label><input type="text" id="cno" name="Company number"></div>
 <div class="row"><label for="addr">Owner’s address for the register</label><div class="hint">This appears on the public register. Use a business address or PO box if you prefer.</div><textarea id="addr" name="Owner address" required></textarea></div>
-<div class="row"><label for="name">Your name</label><input type="text" id="name" name="Contact name" required></div>
-<div class="row"><label for="email">Your email</label><div class="hint">We save your answers on this device as you go, so you can finish later. If you stop before sending, we may email you once to help you finish.</div><input type="email" id="email" name="email" autocomplete="email" required></div>
 <div class="row"><label for="tel">Phone (optional)</label><input type="tel" id="tel" name="Phone"></div>
 <div class="row"><label><input type="checkbox" required name="Terms" value="Agreed"> I agree to the <a href="/terms/" target="_blank">terms</a> and understand BrandRegister is a filing service, not a law firm.</label></div>
 <div class="row"><label><input type="checkbox" required name="Start now" value="Agreed"> I ask you to start work straight away and understand I lose my right to cancel once the service is complete.</label></div>
@@ -44,10 +44,11 @@ var KEY='br_start_v1',T=['Mark','Goods and services','Website','Owner name','Com
 function el(n){return f.querySelector('[name="'+n+'"]')}
 try{var saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved){T.forEach(function(n){var e=el(n);if(e&&saved[n]&&!e.value)e.value=saved[n]});(p?['Owner type']:['Service','Owner type']).forEach(function(n){var r=saved[n]&&f.querySelector('input[name="'+n+'"][value="'+saved[n]+'"]');if(r)r.checked=true});sync()}}catch(e){}
 var id;try{id=localStorage.getItem(KEY+'_id')||('b'+Math.random().toString(36).slice(2,10)+Date.now().toString(36));localStorage.setItem(KEY+'_id',id)}catch(e){id=''}
+var did=document.getElementById('draft_id');if(did&&id)did.value=id;
 var timer;function store(){clearTimeout(timer);timer=setTimeout(function(){try{var o={};T.forEach(function(n){var e=el(n);if(e)o[n]=e.value});['Service','Owner type'].forEach(function(n){var r=f.querySelector('input[name="'+n+'"]:checked');if(r)o[n]=r.value});localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}},400)}
 var sentFor='';function note(){var em=(el('email').value||'').trim();if(!id||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em))return;var svc=(f.querySelector('input[name=Service]:checked')||{}).value||'';var body=JSON.stringify({id:id,email:em,contactName:el('Contact name').value,mark:el('Mark').value,service:svc});if(body===sentFor)return;sentFor=body;try{navigator.sendBeacon('https://api.brandregister.co.uk/api/draft',new Blob([body],{type:'text/plain'}))}catch(e){}}
 f.addEventListener('input',store);f.addEventListener('change',function(){store();note()});el('email').addEventListener('blur',note);
-f.addEventListener('submit',function(){try{localStorage.removeItem(KEY)}catch(e){}});
+f.addEventListener('submit',function(){try{localStorage.removeItem(KEY);localStorage.removeItem(KEY+'_id')}catch(e){}});
 })();
 </script><footer class="site"><div class="wrap"><div class="cols">
 <div><h4>Services</h4><ul><li><a href="/trade-mark-registration/">UK trade mark registration</a></li><li><a href="/trade-mark-search/">Free trade mark check</a></li><li><a href="/clearance-search-report/">Clearance search report</a></li><li><a href="/examination-report-response/">Examination report response</a></li><li><a href="/trade-mark-watch/">Trade mark watch</a></li></ul></div>

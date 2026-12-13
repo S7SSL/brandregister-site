@@ -8,12 +8,26 @@
 <body><header class="site"><div class="wrap"><a class="logo" href="/">Brand<span>Register</span></a>
 <nav class="main"><a href="/trade-mark-registration/">Registration</a><a href="/trade-mark-search/">Free check</a><a href="/trade-mark-classes/">Classes</a><a href="/pricing/">Pricing</a><a href="/guides/">Guides</a><a class="cta" href="/start/">Start now</a></nav></div></header><div class="wrap"><p class="crumbs"><a href="/">Home</a> › Free trade mark check</p></div><div class="wrap"><article><h1>Free UK trade mark check</h1>
 <div class="answer">Tell us the name you want to protect and what you sell. We check it against the UK register and email you a plain English result, usually within one working day. No payment, no obligation.</div>
-<form action="https://api.brandregister.co.uk/api/check" method="POST"><input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+<form id="check" action="https://api.brandregister.co.uk/api/check" method="POST"><input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true"><input type="hidden" name="draft_id" id="draft_id">
+<div class="row"><label for="email">Your email</label><div class="hint">So we can send you the results of your check. If you stop before sending, we may email you once to help you finish.</div><input type="email" id="email" name="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required></div>
+<div class="row"><label for="name">Your name</label><input type="text" id="name" name="Name" autocomplete="name" required></div>
 <div class="row"><label for="mark">Name or brand to check</label><input type="text" id="mark" name="Mark" required></div>
 <div class="row"><label for="what">What do you sell or plan to sell?</label><textarea id="what" name="Goods and services" required></textarea></div>
-<div class="row"><label for="name">Your name</label><input type="text" id="name" name="Name" required></div>
-<div class="row"><label for="email">Email</label><input type="email" id="email" name="email" required></div>
 <button class="btn" type="submit">Get my free check</button></form>
+<script>
+(function(){var f=document.getElementById('check');if(!f)return;
+// Email first (13 Dec 2026): answers stay in this browser; once a valid email is typed a short
+// note (name, email, brand name) goes to the API so one reminder can be sent if the check is never sent.
+var KEY='br_check_v1',T=['email','Name','Mark','Goods and services'];function el(n){return f.querySelector('[name="'+n+'"]')}
+try{var saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved)T.forEach(function(n){var e=el(n);if(e&&saved[n]&&!e.value)e.value=saved[n]})}catch(e){}
+var id;try{id=localStorage.getItem(KEY+'_id')||('c'+Math.random().toString(36).slice(2,10)+Date.now().toString(36));localStorage.setItem(KEY+'_id',id)}catch(e){id=''}
+var did=document.getElementById('draft_id');if(did&&id)did.value=id;
+var timer;function store(){clearTimeout(timer);timer=setTimeout(function(){try{var o={};T.forEach(function(n){var e=el(n);if(e)o[n]=e.value});localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}},400)}
+var sentFor='';function note(){var em=(el('email').value||'').trim();if(!id||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em))return;var body=JSON.stringify({id:id,email:em,contactName:el('Name').value,mark:el('Mark').value,service:'Free check'});if(body===sentFor)return;sentFor=body;try{navigator.sendBeacon('https://api.brandregister.co.uk/api/draft',new Blob([body],{type:'text/plain'}))}catch(e){}}
+f.addEventListener('input',store);f.addEventListener('change',function(){store();note()});el('email').addEventListener('blur',note);
+f.addEventListener('submit',function(){try{localStorage.removeItem(KEY);localStorage.removeItem(KEY+'_id')}catch(e){}});
+})();
+</script>
 <h2>What the free check covers</h2><p>We look for identical and close matches on the UK register in the classes that fit your business. It is a quick screen, not a full clearance search. For a deeper look, including similar sounding marks, EU marks with UK effect, Companies House and the web, order a <a href="/clearance-search-report/">clearance search report</a>.</p>
 <h2>Search the register yourself</h2><p>You can also search the official register free on GOV.UK using the <a href="https://www.gov.uk/search-for-trademark" rel="noopener">search for a trade mark</a> service. Remember to check similar spellings and sounds, not just exact matches.</p></article></div><footer class="site"><div class="wrap"><div class="cols">
 <div><h4>Services</h4><ul><li><a href="/trade-mark-registration/">UK trade mark registration</a></li><li><a href="/trade-mark-search/">Free trade mark check</a></li><li><a href="/clearance-search-report/">Clearance search report</a></li><li><a href="/examination-report-response/">Examination report response</a></li><li><a href="/trade-mark-watch/">Trade mark watch</a></li></ul></div>
