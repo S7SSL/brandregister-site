@@ -122,3 +122,5 @@ input[type=text],input[type=email],input[type=tel],input[type=url],input[type=nu
 input:focus,textarea:focus,select:focus{outline:3px solid var(--sun)}
 .classlist li a{display:inline-block;padding:3px 0;font-weight:500}
 footer.site{background:var(--navy);border-top:6px solid var(--coral)}
+button{font-family:inherit}
+input[type=file],::file-selector-button{font:inherit}
