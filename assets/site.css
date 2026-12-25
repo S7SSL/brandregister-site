@@ -124,3 +124,5 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--sun)}
 footer.site{background:var(--navy);border-top:6px solid var(--coral)}
 button{font-family:inherit}
 input[type=file],::file-selector-button{font:inherit}
+@media(max-width:480px){table{font-size:14px}th,td{padding:8px 6px}}
+@media(max-width:380px){table{font-size:13px;hyphens:auto;-webkit-hyphens:auto}th,td{padding:7px 3px}}
